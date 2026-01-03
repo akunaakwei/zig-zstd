@@ -1,0 +1,17 @@
+.{
+    .name = .zstd,
+    .version = "1.5.7",
+    .minimum_zig_version = "0.15.2",
+    .dependencies = .{
+        .zstd = .{
+            .url = "https://github.com/facebook/zstd/archive/refs/tags/v1.5.7.tar.gz",
+            .hash = "N-V-__8AAPZ7fwBg4JoCzM_0o2A8wxH2hsUUeiU1iuZv53L5",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "LICENSE",
+    },
+    .fingerprint = 0x72fd505e8cf8216e,
+}
