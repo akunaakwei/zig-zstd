@@ -14,54 +14,59 @@ pub fn build(b: *std.Build) void {
 
     const flags = .{""};
 
-    const zstd = b.addLibrary(.{ .name = "zstd", .root_module = b.createModule(.{
+    const zstd_mod = b.createModule(.{
         .target = target,
         .optimize = optimize,
         .link_libc = true,
-    }), .linkage = linkage });
-    zstd.addCSourceFiles(.{
+    });
+    zstd_mod.addCSourceFiles(.{
         .root = zstd_dep.path("lib/common"),
         .files = &common_sources,
         .flags = &flags,
     });
     if (build_compression) {
-        zstd.addCSourceFiles(.{
+        zstd_mod.addCSourceFiles(.{
             .root = zstd_dep.path("lib/compress"),
             .files = &compress_sources,
             .flags = &flags,
         });
     }
     if (build_decompression) {
-        zstd.addCSourceFiles(.{
+        zstd_mod.addCSourceFiles(.{
             .root = zstd_dep.path("lib/decompress"),
             .files = &decompress_sources,
             .flags = &flags,
         });
         if (target.result.cpu.arch == .x86_64) {
-            zstd.addCSourceFiles(.{
+            zstd_mod.addCSourceFiles(.{
                 .root = zstd_dep.path("lib/decompress"),
                 .files = &.{"huf_decompress_amd64.S"},
                 .flags = &flags,
             });
         } else {
-            zstd.root_module.addCMacro("ZSTD_DISABLE_ASM", "");
+            zstd_mod.addCMacro("ZSTD_DISABLE_ASM", "");
         }
     }
     if (build_dictbuilder) {
-        zstd.addCSourceFiles(.{
+        zstd_mod.addCSourceFiles(.{
             .root = zstd_dep.path("lib/dictbuilder"),
             .files = &dictbuilder_sources,
             .flags = &flags,
         });
     }
     if (build_deprecated) {
-        zstd.addCSourceFiles(.{
+        zstd_mod.addCSourceFiles(.{
             .root = zstd_dep.path("lib/deprecated"),
             .files = &deprecated_sources,
             .flags = &flags,
         });
     }
 
+    const zstd = b.addLibrary(.{
+        .name = "zstd",
+        .root_module = zstd_mod,
+        .linkage = linkage,
+    });
     zstd.installHeader(zstd_dep.path("lib/zdict.h"), "zdict.h");
     zstd.installHeader(zstd_dep.path("lib/zstd_errors.h"), "zstd_errors.h");
     zstd.installHeader(zstd_dep.path("lib/zstd.h"), "zstd.h");

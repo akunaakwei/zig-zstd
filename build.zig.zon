@@ -1,7 +1,7 @@
 .{
     .name = .zstd,
     .version = "1.5.7",
-    .minimum_zig_version = "0.15.2",
+    .minimum_zig_version = "0.16.0",
     .dependencies = .{
         .zstd = .{
             .url = "https://github.com/facebook/zstd/archive/refs/tags/v1.5.7.tar.gz",

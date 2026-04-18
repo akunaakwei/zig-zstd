@@ -1,2 +1,2 @@
 # zstd
-This is Zstdandard packaged for the zig build system.
+This is [zstd](https://github.com/facebook/zstd) packaged for the zig build system.
